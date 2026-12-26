@@ -1,16 +1,17 @@
-# IsIPOK — IP 纯净度法证检测与假家宽识别工具
+# IsIPOK — IP Forensics & Fake Residential IP Checker / IP 纯净度法证检测工具
 
-> **Is IP OK?** — 零依赖命令行 IP 体检工具（CLI）+ 公开法证口径说明，配套在线深度检测站 **[isipok.com](https://isipok.com/?utm_source=github&utm_medium=readme)**。
+> **Is IP OK?** — Zero-dependency Node.js CLI + bilingual web companion (**[English: isipok.com/en](https://isipok.com/en?utm_source=github&utm_medium=readme)** · **[中文版: isipok.com](https://isipok.com/?utm_source=github&utm_medium=readme)**).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-16a34a.svg)](https://nodejs.org/)
-[![Live Site](https://img.shields.io/badge/Web-isipok.com-d44329.svg)](https://isipok.com/?utm_source=github&utm_medium=readme)
+[![Web EN](https://img.shields.io/badge/Web%20(EN)-isipok.com%2Fen-1f4fd8.svg)](https://isipok.com/en?utm_source=github&utm_medium=readme)
+[![Web ZH](https://img.shields.io/badge/Web%20(%E4%B8%AD%E6%96%87)-isipok.com-d44329.svg)](https://isipok.com/?utm_source=github&utm_medium=readme)
 
 买了号称「双 ISP 住宅」的节点，单家检测站看着是家宽，结果进 Claude 还是频繁弹验证；换两家网站再查，一家说是机房，一家标了代理——到底该信谁？
 
 **IsIPOK** 把不同维度的公开网络信号放在一起交叉核对：
 - **本开源仓库（CLI）**：零外部依赖、Node.js 18+ 直接运行，在终端一键完成当前出口 IP 体检（ASN/托管关键词、RDAP 注册国交叉、PTR 冲突检测、系统时区 vs 出口时区偏差、Cloudflare 节点 & WARP、Claude / OpenAI / Gemini 端到端连通延迟），并支持多 IP 批量对比与 `--mask` 一键打码。
-- **在线完整版（[isipok.com](https://isipok.com/?utm_source=github&utm_medium=readme)）**：8 源交叉体检与藏匿分（Stealth Score）、原始法证证据展开、多节点批量 PK 榜（`/batch`）、Claude 专项检测（`/claude`）、GPT 专项检测（`/gpt`）、DNS 泄露、WebRTC 检测、全球 20 节点 Ping 与 Whois / RDAP 查询。网页不保存查询 IP，右上角支持一键打码。
+- **在线完整版（中文 [isipok.com](https://isipok.com/?utm_source=github&utm_medium=readme) · English [isipok.com/en](https://isipok.com/en?utm_source=github&utm_medium=readme)）**：8 源交叉体检与藏匿分（Stealth Score）、原始法证证据展开、多节点批量 PK 榜（`/batch`）、Claude 专项检测（`/claude`）、GPT 专项检测（`/gpt`）、DNS 泄露、WebRTC 检测、全球 20 节点 Ping 与 Whois / RDAP 查询。网页不保存查询 IP，右上角支持一键打码与中英文切换。
 
 ---
 
@@ -99,11 +100,17 @@ npm test
 
 ## English Summary
 
-**IsIPOK** is a zero-dependency Node.js CLI and companion web tool ([isipok.com](https://isipok.com/?utm_source=github&utm_medium=readme)) for inspecting IP purity, spotting masked/broadcast "residential" IPs, checking RDAP/GeoIP/PTR/timezone inconsistencies, and probing AI endpoint reachability.
+**IsIPOK** is a zero-dependency Node.js CLI and bilingual web companion (**[isipok.com/en](https://isipok.com/en?utm_source=github&utm_medium=readme)**) for inspecting IP purity, spotting reannounced / fake "residential" IPs, checking BGP/RDAP/GeoIP/PTR/timezone inconsistencies, and probing AI endpoint reachability.
 
-- **Zero dependencies & zero API keys required** for the CLI (`node >= 18`).
-- **Privacy first**: supports `--mask` for sharing reports; the web app does not store queried IPs.
-- **Disclaimer**: IP reputation is only one of several factors affecting platform verification checks; heuristic scores are for network diagnostics reference only.
+- **English Web Tools (public records only, no queried IPs stored)**:
+  - Full IP Forensics & Stealth Score: [https://isipok.com/en](https://isipok.com/en?utm_source=github&utm_medium=readme)
+  - Claude Exit IP & Environment Check: [https://isipok.com/en/claude](https://isipok.com/en/claude?utm_source=github&utm_medium=readme)
+  - Batch IP Comparison (up to 20 IPs): [https://isipok.com/en/batch](https://isipok.com/en/batch?utm_source=github&utm_medium=readme)
+  - ChatGPT / OpenAI Exit Check: [https://isipok.com/en/gpt](https://isipok.com/en/gpt?utm_source=github&utm_medium=readme)
+  - DNS Leak, WebRTC Leak, Cloudflare Edge, Global 20-Node Ping & Whois / RDAP: accessible directly from [isipok.com/en](https://isipok.com/en?utm_source=github&utm_medium=readme)
+- **Zero dependencies & zero API keys required** for the CLI (`node >= 18`): run `npx github:RogueAI2077/isipok --mask`.
+- **Privacy first**: supports `--mask` for sharing reports; the web app provides one-click Hide IP and does not store queried IPs.
+- **Disclaimer**: Public network records and heuristic scores are provided for technical diagnostics and reference only.
 
 ## License
 
