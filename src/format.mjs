@@ -84,8 +84,8 @@ export function formatSingleReport(rawReport, options = {}) {
   }
 
   lines.push(color(useColor, ANSI.dim, '─'.repeat(56)));
-  lines.push('Full 8-source forensics, blacklist matrix & Claude audit:');
-  lines.push(color(useColor, ANSI.cyan, 'https://isipok.com/?utm_source=github&utm_medium=cli'));
+  lines.push('Full web report (multi-source lookup, BGP history & DNSBL):');
+  lines.push(color(useColor, ANSI.cyan, 'https://isipok.com/'));
   return lines.join('\n');
 }
 
@@ -110,6 +110,6 @@ export function formatBatchReport(rawReports, options = {}) {
   }
 
   lines.push(color(useColor, ANSI.dim, '─'.repeat(86)));
-  lines.push('Need deep multi-source batch PK leaderboard? https://isipok.com/batch?utm_source=github&utm_medium=cli');
+  lines.push('Web batch comparison (up to 20 IPs): https://isipok.com/batch');
   return lines.join('\n');
 }

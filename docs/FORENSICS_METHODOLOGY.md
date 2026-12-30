@@ -8,7 +8,7 @@
 
 ## 1. 为什么「双 ISP / 住宅标签」也会在 Claude 触发验证？
 
-IP 地址的分类并不是一张静态真理表，而是多个维度叠加的结果：
+IP 地址的分类并不是一张静态真理表，而是多项公开网络记录叠加后的判断：
 
 1. **RIR 注册归属 vs 实际广播路由（Broadcast / Leased Prefix）**
    - 某个 IP 段在 ARIN / RIPE / APNIC 的 RDAP 记录里登记在某国宽带运营商名下，但实际通过租借/广播挂在商业机房或托管商 ASN 上游。
@@ -22,9 +22,9 @@ IP 地址的分类并不是一张静态真理表，而是多个维度叠加的�
 
 ---
 
-## 2. 本 CLI 与完整网页版的能力边界
+## 2. 本 CLI 与配套网页版的能力边界
 
-| 检测维度 | 开源 CLI（本仓库） | 完整网页版（[isipok.com](https://isipok.com/?utm_source=github&utm_medium=docs)） |
+| 检测项 | 开源 CLI（本仓库） | 配套网页版（[isipok.com](https://isipok.com/)） |
 | --- | --- | --- |
 | 当前出口 IP / Cloudflare 节点 / WARP 检测 | 支持 | 支持 |
 | 公开 GeoIP / ASN / 托管关键词启发式 | 支持 | 支持 |
@@ -32,9 +32,10 @@ IP 地址的分类并不是一张静态真理表，而是多个维度叠加的�
 | Reverse DNS（PTR）与底层 ASN 冲突检测 | 支持 | 支持 |
 | 本机系统时区 vs 出口 IP 时区偏差 | 支持 | 支持 |
 | Claude / OpenAI / Gemini 端到端连通与延迟 | 支持 | 支持 |
-| 多源交叉矩阵与藏匿分（Stealth Score） | — | **支持（8 源交叉 + 证据展开）** |
-| 多节点批量 PK 排行榜（`/batch`） | 基础 CLI 表格 | **支持完整可视化跑分 PK** |
-| Claude 专项体检（`/claude`）与浏览器 WebRTC / DNS 泄露 | — | **支持** |
+| 多源交叉查询、BGP 上游与路由历史、Geofeed、DNSBL | — | **支持（按实际可用来源与返回结果展示）** |
+| 批量对比 | 支持（单次最多 10 个 IP） | **支持（单次最多 20 个 IP，支持脱敏导出）** |
+| 终端 `curl` 纯文本摘要 | — | **支持（`curl https://isipok.com`）** |
+| Claude / GPT 专项检测与浏览器 WebRTC / DNS 检测 | — | **支持** |
 | 全球 20 节点 Ping 与 Whois / RDAP 详查 | — | **支持** |
 
 ---

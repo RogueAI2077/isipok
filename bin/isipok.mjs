@@ -23,8 +23,8 @@ Examples:
   isipok 1.1.1.1 8.8.8.8
   isipok --json --mask 1.1.1.1
 
-Full web forensics (8-source cross-check, batch PK, Claude audit, DNS/WebRTC):
-  https://isipok.com/?utm_source=github&utm_medium=cli
+Full web report (multi-source lookup, BGP history, batch comparison, DNS/WebRTC):
+  https://isipok.com/
 `;
 
 function parseArgs(argv) {
